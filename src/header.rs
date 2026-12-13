@@ -235,7 +235,7 @@ impl TotalSamples {
     ///
     /// `sample_rate == 0` returns [`core::time::Duration::ZERO`] (no
     /// division by zero; not a structurally legal stream — `sample_rate
-    /// == 0` is rejected by [`parse_stream_header`] — but the accessor
+    /// == 0` is rejected by `parse_stream_header` — but the accessor
     /// stays total).
     pub fn duration_at(&self, sample_rate: u32) -> core::time::Duration {
         if sample_rate == 0 {
@@ -374,7 +374,7 @@ impl StreamHeader {
     /// the same nanosecond-grain integer arithmetic as
     /// [`crate::Decoder::total_duration`]. Returns
     /// [`core::time::Duration::ZERO`] for `sample_rate == 0` (rejected
-    /// by [`parse_stream_header`]; the accessor stays total for ad-hoc
+    /// by `parse_stream_header`; the accessor stays total for ad-hoc
     /// `StreamHeader` literals used in encode tests).
     ///
     /// Equivalent to `self.total_samples_typed().duration_at(self.sample_rate)`.
@@ -393,7 +393,7 @@ impl StreamHeader {
     /// checks one `Result` instead of four. Validation runs in the
     /// header's on-wire field order (`format`, `channels`,
     /// `bits_per_sample`, `sample_rate` per the §3 table), which is
-    /// also the order [`parse_stream_header_with_crc`] checks — an
+    /// also the order `parse_stream_header_with_crc` checks — an
     /// ad-hoc [`StreamHeader`] literal with several out-of-range
     /// fields surfaces the same first error the parser would.
     pub fn typed(&self) -> Result<TypedStreamHeader> {
@@ -413,7 +413,7 @@ impl StreamHeader {
 /// field order the parser validates (`spec/01` §3 table order:
 /// `format`, `channels`, `bits_per_sample`, `sample_rate`), so the
 /// first error surfaced from an ad-hoc literal matches what
-/// [`parse_stream_header_with_crc`] would have produced for the same
+/// `parse_stream_header_with_crc` would have produced for the same
 /// raw values.
 ///
 /// By construction every field of a `TypedStreamHeader` is within its
@@ -442,7 +442,7 @@ impl TypedStreamHeader {
     /// `bits_per_sample` (§3.2), `sample_rate` (§3.3);
     /// `total_samples` (§3.4) is infallible. The first out-of-range
     /// field's error is returned, matching the variant
-    /// [`parse_stream_header_with_crc`] surfaces for the same raw
+    /// `parse_stream_header_with_crc` surfaces for the same raw
     /// value.
     pub fn from_header(header: &StreamHeader) -> Result<Self> {
         let format = Format::from_raw(header.format)?;
