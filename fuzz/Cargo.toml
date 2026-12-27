@@ -141,7 +141,7 @@ features = ["registry"]
 # in transitively by the `oxideav-tta` `registry` feature above; this
 # explicit entry pins the same "0.1" line the library uses.
 [dependencies.oxideav-core]
-version = "0.1"
+version = "0.3"
 
 # Prevent this from interfering with workspaces
 [workspace]

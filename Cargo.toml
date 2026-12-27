@@ -25,7 +25,7 @@ registry = ["dep:oxideav-core"]
 trace = []
 
 [dependencies]
-oxideav-core = { version = "0.1", optional = true }
+oxideav-core = { version = "0.3", optional = true }
 
 [dev-dependencies]
 # Round 127 (depth-mode benchmarks): Criterion drives the three bench
@@ -42,7 +42,7 @@ criterion = "0.5"
 # the same "0.1" line the library's optional `registry` dependency uses
 # — never patch-pin a `0.1.X`.
 [dev-dependencies.oxideav-core]
-version = "0.1"
+version = "0.3"
 
 # Round 127 benches. Each binary lives in `benches/<name>.rs` and is
 # self-contained (no committed fixture files — every PCM input is
